@@ -20,6 +20,9 @@ async function waitForServer(server, timeoutMs = 30000) {
 }
 
 export default async function setup({ provide }) {
+  // next start só carrega .env.production; o servidor de teste usa o banco local.
+  process.loadEnvFile(".env.development");
+
   const server = spawn("npx", ["next", "start", "-p", PORT], {
     stdio: "inherit",
     detached: true,
