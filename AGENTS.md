@@ -12,6 +12,8 @@ Instruções e contexto para agentes de IA que trabalham neste repositório.
 
 - **Prettier**: configurado em `.prettierrc.json` e ignorado em `.prettierignore`. Rode com `npm run format` (formatar) ou `npm run format:check` (verificar).
 
+- **Husky + lint-staged**: hook `pre-commit` em `.husky/pre-commit` roda `npx lint-staged` (config em `package.json`): `eslint --fix` + `prettier --write` em JS; `prettier --write --ignore-unknown` no resto. O script `prepare` ativa o Husky após `npm install`.
+
 - **Chrome DevTools MCP**: configurado em `.vscode/mcp.json` (`chrome-devtools-mcp` via `npx`), usando o Chrome do Linux (`/usr/bin/google-chrome-stable`) no WSL2 com WSLg, em perfil isolado (`--isolated`).
 
 ## Diretrizes para agentes
