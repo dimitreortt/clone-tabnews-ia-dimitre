@@ -8,6 +8,10 @@ Instruções e contexto para agentes de IA que trabalham neste repositório.
 
 ## Ferramentas
 
+- **ESLint**: flat config em `eslint.config.mjs` usando `eslint-config-next/core-web-vitals`. Rode com `npm run lint`.
+
+- **Prettier**: configurado em `.prettierrc.json` e ignorado em `.prettierignore`. Rode com `npm run format` (formatar) ou `npm run format:check` (verificar).
+
 - **Chrome DevTools MCP**: configurado em `.vscode/mcp.json` (`chrome-devtools-mcp` via `npx`), usando o Chrome do Linux (`/usr/bin/google-chrome-stable`) no WSL2 com WSLg, em perfil isolado (`--isolated`).
 
 ## Diretrizes para agentes
