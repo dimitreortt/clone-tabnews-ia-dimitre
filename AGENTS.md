@@ -8,11 +8,15 @@ Instruções e contexto para agentes de IA que trabalham neste repositório.
 
 ## Ferramentas
 
+- **npm**: `.npmrc` fixa o registry público (`https://registry.npmjs.org/`) para que o `package-lock.json` não aponte para registries privados, o que quebra o `npm ci` no CI.
+
 - **ESLint**: flat config em `eslint.config.mjs` usando `eslint-config-next/core-web-vitals`. Rode com `npm run lint`.
 
 - **Prettier**: configurado em `.prettierrc.json` e ignorado em `.prettierignore`. Rode com `npm run format` (formatar) ou `npm run format:check` (verificar).
 
 - **Husky + lint-staged**: hook `pre-commit` em `.husky/pre-commit` roda `npx lint-staged` (config em `package.json`): `eslint --fix` + `prettier --write` em JS; `prettier --write --ignore-unknown` no resto. O script `prepare` ativa o Husky após `npm install`.
+
+- **GitHub Actions**: `.github/workflows/linting.yaml` roda `npm run lint` (ESLint) e `npm run format:check` (Prettier) em jobs separados a cada pull request.
 
 - **Chrome DevTools MCP**: configurado em `.vscode/mcp.json` (`chrome-devtools-mcp` via `npx`), usando o Chrome do Linux (`/usr/bin/google-chrome-stable`) no WSL2 com WSLg, em perfil isolado (`--isolated`).
 
