@@ -8,6 +8,8 @@ Instruções e contexto para agentes de IA que trabalham neste repositório.
 
 ## Ferramentas
 
+- **npm**: `.npmrc` fixa o registry público (`https://registry.npmjs.org/`) para que o `package-lock.json` não aponte para registries privados, o que quebra o `npm ci` no CI.
+
 - **ESLint**: flat config em `eslint.config.mjs` usando `eslint-config-next/core-web-vitals`. Rode com `npm run lint`.
 
 - **Prettier**: configurado em `.prettierrc.json` e ignorado em `.prettierignore`. Rode com `npm run format` (formatar) ou `npm run format:check` (verificar).
