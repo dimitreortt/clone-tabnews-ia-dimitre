@@ -19,4 +19,8 @@ describe("GET /api/v1/status", () => {
       opened_connections: 1,
     });
   });
+
+  test("responde sem verificar nada", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
